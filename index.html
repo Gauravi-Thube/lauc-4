@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Virtual Lab – Eigenvalues and Eigenvectors</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,Tahoma,sans-serif}
+body{background:#f4f6f8}
+.container{max-width:1200px;margin:auto;padding:0 20px}
+
+/* Header */
+header{background:#0b2b4a;color:#fff;padding:15px 0}
+.header-container{display:flex;align-items:center;gap:20px}
+.logo img{height:80px;width:auto}
+.header-text h1{font-size:26px}
+.header-text h2{font-size:16px;font-weight:400;color:#dfe6e9}
+.sub-header{background:#1e4f7a;color:#fff;padding:10px;text-align:center;font-size:18px}
+
+/* Content */
+.content{background:#fff;margin-top:25px;padding:30px;border-radius:8px;box-shadow:0 4px 8px rgba(0,0,0,0.08)}
+.section-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:15px;margin-bottom:30px}
+.section-card{background:#f8f9fa;padding:18px;text-align:center;border-radius:8px;cursor:pointer;border:2px solid transparent}
+.section-card i{font-size:22px;color:#1e4f7a;margin-bottom:6px}
+.section-card.active,.section-card:hover{background:#e3f2fd;border-color:#1e4f7a}
+
+/* Sections */
+.section-content{display:none;background:#f9fbfd;padding:25px;border-left:5px solid #1e4f7a;border-radius:8px;margin-bottom:30px}
+/* IMPORTANT: Using display: block !important to ensure it overrides the hidden state */
+.section-content.active{display:block !important}
+.question-text{font-size:18px;line-height:1.7}
+.theory-sub{margin-top:18px;font-size:18px;line-height:1.8}
+
+/* MCQ */
+.mcq{margin-bottom:18px}
+button{background:#1e4f7a;color:#fff;border:none;padding:10px 25px;font-size:16px;border-radius:5px;cursor:pointer}
+button:hover{background:#163b5c}
+.score{margin-top:15px;font-size:20px;font-weight:bold}
+
+/* Feedback */
+textarea,select{
+width:100%;
+padding:10px;
+margin-top:10px;
+font-size:16px;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+/* Footer */
+footer{text-align:center;margin-top:40px;padding:20px;color:#7f8c8d;border-top:1px solid #eee}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container header-container">
+  <div class="logo">
+    <img src="pccoe_logo.jpeg" alt="PCCOE Logo">
+  </div>
+  <div class="header-text">
+    <h1>Pimpri Chinchwad College of Engineering</h1>
+    <h2>Department of Applied Sciences & Humanities</h2>
+  </div>
+</div>
+</header>
+
+<div class="sub-header">Virtual Laboratory – Engineering Mathematics</div>
+
+<main class="container content">
+
+<h2>Experiment: Eigenvalues and Eigenvectors</h2>
+<p>MATLAB Based Virtual Lab</p>
+
+<div class="section-nav">
+  <div class="section-card active" onclick="showSection('aim',this)"><i class="fas fa-bullseye"></i><h4>Aim</h4></div>
+  <div class="section-card" onclick="showSection('theory',this)"><i class="fas fa-book"></i><h4>Theory</h4></div>
+  <div class="section-card" onclick="showSection('pretest',this)"><i class="fas fa-question-circle"></i><h4>Pretest</h4></div>
+  <div class="section-card" onclick="showSection('simulation',this)"><i class="fas fa-desktop"></i><h4>Simulation</h4></div>
+  <div class="section-card" onclick="showSection('posttest',this)"><i class="fas fa-clipboard-check"></i><h4>Posttest</h4></div>
+  <div class="section-card" onclick="showSection('references',this)"><i class="fas fa-book-open"></i><h4>References</h4></div>
+  <div class="section-card" onclick="showSection('contributors',this)"><i class="fas fa-users"></i><h4>Contributors</h4></div>
+  <div class="section-card" onclick="showSection('feedback',this)"><i class="fas fa-comment"></i><h4>Feedback</h4></div>
+</div>
+
+<div id="aim" class="section-content active">
+<h3>Aim</h3>
+<p class="question-text">
+To design and develop a MATLAB-based calculator for computing eigenvalues and
+eigenvectors of a given square matrix and to verify the results using MATLAB.
+</p>
+
+<h3 style="margin-top:15px;">Objectives</h3>
+<ol class="question-text" style="padding-left:20px;">
+<li>To understand the concept of eigenvalues and eigenvectors.</li>
+<li>To implement MATLAB commands for matrix computations.</li>
+<li>To create an interactive calculator for easy computation.</li>
+<li>To visualize and verify results using MATLAB.</li>
+</ol>
+</div>
+
+<div id="theory" class="section-content">
+<h3>Theory: Eigenvalues and Eigenvectors</h3>
+
+<div class="theory-sub">
+<strong>1. Definition</strong><br>
+For a square matrix \(A\), a non-zero vector \(v\) is an eigenvector if:
+\[
+Av = \lambda v
+\]
+</div>
+
+<div class="theory-sub">
+<strong>2. Characteristic Equation</strong><br>
+\[
+\det(A-\lambda I)=0
+\]
+</div>
+
+<div class="theory-sub">
+<strong>A. 2×2 Matrix</strong><br>
+\[
+A=\begin{pmatrix}a&b\\c&d\end{pmatrix}
+\]
+\[
+\lambda^2-(a+d)\lambda+(ad-bc)=0
+\]
+</div>
+
+<div class="theory-sub">
+<strong>B. 3×3 Matrix</strong><br>
+\[
+A=\begin{pmatrix}a&b&c\\d&e&f\\g&h&i\end{pmatrix}
+\]
+\[
+\lambda^3-S_1\lambda^2+S_2\lambda-S_3=0
+\]
+\[
+S_1=a+e+i
+\]
+\[
+S_2=\det\begin{pmatrix}e&f\\h&i\end{pmatrix}
++\det\begin{pmatrix}a&c\\g&i\end{pmatrix}
++\det\begin{pmatrix}a&b\\d&e\end{pmatrix}
+\]
+\[
+S_3=\det(A)
+\]
+</div>
+
+<div class="theory-sub">
+<strong>3. Calculation Workflow</strong>
+<ol style="padding-left:20px;">
+<li>Find eigenvalues from characteristic equation</li>
+<li>Solve \((A-\lambda I)v=0\)</li>
+<li>Normalize eigenvectors (if required)</li>
+</ol>
+</div>
+</div>
+
+<div id="pretest" class="section-content">
+<h3>Pretest</h3>
+<form id="preForm">
+
+<div class="mcq"><p>1. Eigenvalue is:</p>
+<input type="radio" name="q1" value="1"> Scalar<br>
+<input type="radio" name="q1" value="0"> Vector<br>
+<input type="radio" name="q1" value="0"> Matrix<br>
+<input type="radio" name="q1" value="0"> Tensor</div>
+
+<div class="mcq"><p>2. Equation used is:</p>
+<input type="radio" name="q2" value="1"> det(A−λI)=0<br>
+<input type="radio" name="q2" value="0"> Av=0<br>
+<input type="radio" name="q2" value="0"> A+I=0<br>
+<input type="radio" name="q2" value="0"> det(A)=0</div>
+
+<div class="mcq"><p>3. Trace of 2×2 matrix:</p>
+<input type="radio" name="q3" value="1"> a+d<br>
+<input type="radio" name="q3" value="0"> ad−bc<br>
+<input type="radio" name="q3" value="0"> a+b+c+d<br>
+<input type="radio" name="q3" value="0"> bc</div>
+
+<div class="mcq"><p>4. MATLAB command:</p>
+<input type="radio" name="q4" value="1"> eig(A)<br>
+<input type="radio" name="q4" value="0"> inv(A)<br>
+<input type="radio" name="q4" value="0"> det(A)<br>
+<input type="radio" name="q4" value="0"> rank(A)</div>
+
+<div class="mcq"><p>5. Eigenvector cannot be:</p>
+<input type="radio" name="q5" value="1"> Zero vector<br>
+<input type="radio" name="q5" value="0"> Unit vector<br>
+<input type="radio" name="q5" value="0"> Column vector<br>
+<input type="radio" name="q5" value="0"> Non-zero vector</div>
+
+<button type="button" onclick="scoreTest('preForm','preScore')">Submit Pretest</button>
+<div id="preScore" class="score"></div>
+</form>
+</div>
+
+<div id="simulation" class="section-content">
+<h3>Simulation</h3>
+<p class="question-text">
+Interactive eigenvalue and eigenvector calculator for 2×2 and 3×3 matrices.
+</p>
+<div style="margin-top:20px; width:100%; height:600px; border:1px solid #ccc; border-radius:8px; overflow:hidden;">
+  <iframe 
+    src="matrix_calculatornew.txt" 
+    style="width:100%; height:100%; border:none;"
+    loading="lazy">
+  </iframe>
+</div>
+</div>
+
+<div id="posttest" class="section-content">
+<h3>Posttest</h3>
+<form id="postForm">
+
+<div class="mcq"><p>1. Sum of eigenvalues equals:</p>
+<input type="radio" name="p1" value="1"> Trace<br>
+<input type="radio" name="p1" value="0"> Determinant<br>
+<input type="radio" name="p1" value="0"> Rank<br>
+<input type="radio" name="p1" value="0"> Zero</div>
+
+<div class="mcq"><p>2. Product of eigenvalues:</p>
+<input type="radio" name="p2" value="1"> Determinant<br>
+<input type="radio" name="p2" value="0"> Trace<br>
+<input type="radio" name="p2" value="0"> Rank<br>
+<input type="radio" name="p2" value="0"> Zero</div>
+
+<div class="mcq"><p>3. Eigenvalues of symmetric matrix:</p>
+<input type="radio" name="p3" value="1"> Real<br>
+<input type="radio" name="p3" value="0"> Imaginary<br>
+<input type="radio" name="p3" value="0"> Complex only<br>
+<input type="radio" name="p3" value="0"> Zero</div>
+
+<button type="button" onclick="scoreTest('postForm','postScore')">Submit Posttest</button>
+<div id="postScore" class="score"></div>
+</form>
+</div>
+
+<div id="references" class="section-content">
+<h3>References</h3>
+<ul class="question-text">
+<li>Erwin Kreyszig – Advanced Engineering Mathematics</li>
+<li>Gilbert Strang – Linear Algebra</li>
+<li>MATLAB Documentation</li>
+</ul>
+</div>
+
+<div id="contributors" class="section-content">
+<h3>Contributors</h3>
+<p class="question-text">
+<b>Subject Guide:</b><br>
+Prof. Dinesh Kute<br>
+Assistant Professor<br>
+Department of Applied Science and Humanities<br>
+Pimpri Chinchwad College of Engineering
+</p>
+
+<p class="question-text">
+<b>Student Developers:</b>
+<ul style="padding-left:20px;">
+<li>Gauravi Thube (125B1F261)</li>
+<li>Rutuja Singh (125B1F276)</li>
+<li>Vaishnavi Waghmare (125B1F252)</li>
+<li>Saumya Gupta (125B1F274)</li>
+</ul>
+</p>
+</div>
+
+<div id="feedback" class="section-content">
+<h3>Feedback</h3>
+
+<label>Overall Rating:</label>
+<select>
+<option>Excellent</option>
+<option>Very Good</option>
+<option>Good</option>
+<option>Average</option>
+</select>
+
+<label>Comments / Suggestions:</label>
+<textarea rows="5" placeholder="Enter your feedback here..."></textarea>
+
+<button onclick="alert('Thank you for your valuable feedback!')">Submit Feedback</button>
+</div>
+
+</main>
+
+<footer>
+© 2025 Pimpri Chinchwad College of Engineering
+</footer>
+
+<script>
+function showSection(id, el) {
+  // 1. Find all sections and hide them
+  const sections = document.getElementsByClassName('section-content');
+  for (let i = 0; i < sections.length; i++) {
+    sections[i].classList.remove('active');
+    sections[i].style.display = 'none'; // Explicitly hide
+  }
+
+  // 2. Remove active class from all navigation cards
+  const cards = document.getElementsByClassName('section-card');
+  for (let i = 0; i < cards.length; i++) {
+    cards[i].classList.remove('active');
+  }
+
+  // 3. Show only the target section
+  const targetSection = document.getElementById(id);
+  if (targetSection) {
+    targetSection.classList.add('active');
+    targetSection.style.display = 'block'; // Explicitly show
+  }
+
+  // 4. Highlight the clicked card
+  if (el) {
+    el.classList.add('active');
+  }
+}
+
+function scoreTest(formId, scoreId) {
+  let score = 0;
+  const selector = "#" + formId + " input[type=radio]:checked";
+  document.querySelectorAll(selector).forEach(q => score += parseInt(q.value));
+  document.getElementById(scoreId).innerText = "Score: " + score;
+}
+</script>
+
+</body>
+</html>

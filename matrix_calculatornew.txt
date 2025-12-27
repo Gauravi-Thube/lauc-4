@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matrix Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div class="app-wrapper">
+   <aside class="sidebar">
+    <h2 class="section-title">Matrix Size</h2>
+    <div class="size-selector"><button class="size-button active" data-size="2">2×2</button> <button class="size-button" data-size="3">3×3</button>
+    </div>
+    <div id="matrixInputSection">
+     <h3 class="section-title">Enter Matrix</h3>
+     <div class="matrix-container">
+      <div id="matrixGrid" class="matrix-bracket size-2"></div>
+     </div>
+    </div>
+   </aside>
+   <main class="main-content">
+    <header class="header">
+     <h1 class="title" id="pageTitle">Matrix Calculator</h1>
+     <p class="subtitle" id="pageSubtitle">Eigenvalue &amp; Eigenvector Calculator</p>
+    </header>
+    <div style="margin-bottom: 2rem;"><button class="calculate-button" id="calculateBtn">Calculate</button>
+    </div>
+    <div id="results" class="results hidden">
+     <div class="result-section">
+      <h2 class="result-title">Eigenvalues</h2>
+      <div id="eigenvaluesDisplay"></div>
+     </div>
+     <div class="result-section">
+      <h2 class="result-title">Eigenvectors</h2>
+      <div id="eigenvectorsDisplay"></div>
+     </div>
+    </div>
+    <div id="errorDisplay" class="error-message hidden"></div>
+   </main>
+  </div>
+  <script src="script.js"></script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9b0f8cab356947d5',t:'MTc2NjIzODAwNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
